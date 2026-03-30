@@ -23,7 +23,10 @@
       "Bash(cmd.exe /c \"where codex 2>NUL\")",
       "Bash(cmd.exe /c \"npm list -g @openai/codex 2>NUL\")",
       "Bash(cmd.exe /c \"npx codex --version 2>NUL\")",
-      "Bash(cmd.exe /c \"npm list -g @openai/codex\")"
+      "Bash(cmd.exe /c \"npm list -g @openai/codex\")",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(~/.claude/skills/gstack/design/dist/design setup:*)"
     ]
   }
 }
