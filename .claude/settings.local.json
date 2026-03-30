@@ -15,7 +15,15 @@
       "Bash(grep -r name: ~/.claude/skills/gstack/*/SKILL.md)",
       "Bash(~/.claude/skills/gstack/bin/gstack-config get:*)",
       "Bash(echo \"exit: $?\")",
-      "WebSearch"
+      "WebSearch",
+      "Bash(where codex:*)",
+      "Bash(codex --version)",
+      "Bash(npm list:*)",
+      "Bash(npx codex:*)",
+      "Bash(cmd.exe /c \"where codex 2>NUL\")",
+      "Bash(cmd.exe /c \"npm list -g @openai/codex 2>NUL\")",
+      "Bash(cmd.exe /c \"npx codex --version 2>NUL\")",
+      "Bash(cmd.exe /c \"npm list -g @openai/codex\")"
     ]
   }
 }
