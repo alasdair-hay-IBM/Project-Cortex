@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(export BUN_INSTALL=\"$HOME/.bun\")",
+      "Bash(export PATH=\"$BUN_INSTALL/bin:$PATH\")",
+      "Read(//c/Users/132403866/.claude/skills/gstack/**)",
+      "Bash(./setup)",
+      "Bash(bunx playwright:*)",
+      "Bash(~/.bun/bin/bunx playwright:*)",
+      "Bash(~/.bun/bin/bun.exe x:*)",
+      "Bash(bun --version)",
+      "Bash(npm --version)",
+      "Bash(pip list:*)",
+      "Bash(rustc --version)",
+      "Bash(grep -r name: ~/.claude/skills/gstack/*/SKILL.md)",
+      "Bash(~/.claude/skills/gstack/bin/gstack-config get:*)",
+      "Bash(echo \"exit: $?\")",
+      "WebSearch"
+    ]
+  }
+}
