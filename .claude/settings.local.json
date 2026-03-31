@@ -26,7 +26,31 @@
       "Bash(cmd.exe /c \"npm list -g @openai/codex\")",
       "Bash(git add:*)",
       "Bash(git commit:*)",
-      "Bash(~/.claude/skills/gstack/design/dist/design setup:*)"
+      "Bash(~/.claude/skills/gstack/design/dist/design setup:*)",
+      "Bash(git remote:*)",
+      "Bash(~/.claude/skills/gstack/bin/gstack-review-read)",
+      "Bash(D=~/.claude/skills/gstack/design/dist/design)",
+      "Bash(_DESIGN_DIR=~/.gstack/projects/alasdair-hay-IBM-Project-Cortex/designs/today-dashboard-20260330)",
+      "Bash(__NEW_LINE_b4cc8fcb86a8f27c__ $D variants --brief \"Desktop productivity app called ''Cortex'' for ADHD users. Main screen is a Today Dashboard with two-column layout: LEFT \\(300px\\) is a TaskPanel showing tasks with P1-P4 priority badges, a quick-add task form at top, and an embedded Pomodoro timer \\(circular progress ring with work/break phases, 25/5/15 min\\). RIGHT \\(flex-1\\) is a calendar view using a time grid showing today''s schedule with events from Google \\(blue\\) and iCloud \\(red\\) calendars merged. Events with conflicts show an amber dot. At the top is a custom frameless titlebar with the Cortex logo and window controls. Below the calendar is an AI Panel showing ''What Now?'' recommendation with the current suggested task and reasoning. Dark mode default. Color palette: deep charcoal background \\(#1a1a2e\\), muted accent colors, warm amber for focus indicators. Typography: monospace-inspired headings \\(JetBrains Mono or similar\\) for the techy ADHD brain feel, clean sans-serif body \\(Inter\\). The app should feel calm, focused, and intentional -- NOT a generic SaaS dashboard. Think: Raycast meets Notion meets a meditation timer. Tauri desktop app, 1400x900 window.\" --count 3 --output-dir \"$_ESIGN_DIR/\")",
+      "Bash($D check:*)",
+      "Bash(DD=\"C:/Users/132403866/.gstack/projects/alasdair-hay-IBM-Project-Cortex/designs/organic-dashboard-20260330\")",
+      "Bash(__NEW_LINE_c7ce504f46594158__ $D variants --brief \"Desktop app ''Cortex'' -- an ADHD-friendly productivity hub. This is the DASHBOARD \\(main screen, home view\\). NOT a generic SaaS dashboard. Think: calm, intentional, organic. Like a well-designed physical desk, not a control panel.:*)",
+      "Bash(DD=\"C:/Users/132403866/.gstack/projects/alasdair-hay-IBM-Project-Cortex/designs/focus-mode-20260330\")",
+      "Bash(__NEW_LINE_90d899104324989d__ $D variants --brief \"Desktop app ''Cortex'' -- FOCUS MODE screen. This is a distraction-free deep work environment for ADHD users. When the user clicks ''Focus'' on a task, the entire UI transforms.:*)",
+      "Bash(DD=\"C:/Users/132403866/.gstack/projects/alasdair-hay-IBM-Project-Cortex/designs/brain-dump-20260330\")",
+      "Bash(__NEW_LINE_ac53e333d73ab5fc__ $D variants --brief \"Desktop app ''Cortex'' -- BRAIN DUMP screen. A quick-capture inbox for ADHD users who need to offload thoughts without interrupting flow. Think: Apple Notes meets a physical sticky note wall.:*)",
+      "Bash(DD=\"C:/Users/132403866/.gstack/projects/alasdair-hay-IBM-Project-Cortex/designs/weekly-calendar-20260330\")",
+      "Bash(__NEW_LINE_d06906542ae52e12__ $D variants --brief \"Desktop app ''Cortex'' -- WEEKLY CALENDAR screen. A visual time-blocking planner that merges Google and iCloud calendars with task scheduling. Think: Fantastical meets Linear''s board view.:*)",
+      "Bash(BASE=\"C:/Users/132403866/.gstack/projects/alasdair-hay-IBM-Project-Cortex/designs\")",
+      "Bash(mkdir -p \"$BASE/organic-v2-dashboard-20260330\")",
+      "Bash(__NEW_LINE_739ed61c1c0c6220__ $D variants --brief \"Desktop productivity app ''Cortex'' for ADHD users. TODAY DASHBOARD screen. LIGHT MODE.:*)",
+      "Bash(mkdir -p \"$BASE/organic-v2-focus-20260330\")",
+      "Bash(__NEW_LINE_c4f39ab5eb68283d__ $D variants --brief \"Desktop app ''Cortex'' -- FOCUS MODE screen. LIGHT MODE. Total immersion for single-task Pomodoro.:*)",
+      "Bash(mkdir -p \"$BASE/organic-v2-braindump-20260330\")",
+      "Bash(__NEW_LINE_f31d4b14e135236f__ $D variants --brief \"Desktop app ''Cortex'' -- BRAIN DUMP screen. LIGHT MODE. Frictionless thought capture for ADHD.:*)",
+      "Bash(mkdir -p \"$BASE/organic-v2-weekly-20260330\")",
+      "Bash(__NEW_LINE_e62d4d72eeff1582__ $D variants --brief \"Desktop app ''Cortex'' -- WEEKLY BLOCK screen. LIGHT MODE. Visual time-blocking calendar.:*)",
+      "Bash(__NEW_LINE_45a816f54f567123__ $D generate --brief \"Desktop app ''Cortex'' -- WEEKLY BLOCK screen. LIGHT MODE. Visual time-blocking calendar. Background #F4F2EE, surface #FCFBF9, text #3D3B38, primary terracotta #C27A68, muted #D5D1C9, accent sage #8B9D83. Headings: Fraunces 600. Body: DM Sans 400 16px. Corners 24px, neumorphic shadows. Left sidebar 240px with nav. Main: 7 day columns \\(Mon-Sun\\), Fraunces 20px headers. Time blocks 24px radius, eggshell white with raised shadows. Right sidebar: unassigned tasks mini cards. Capacity bars in headers. Fantastical meets Linear. 1400x900.\" --output \"$BASE/organic-v2-weekly-20260330/variant-A.png\")"
     ]
   }
 }
