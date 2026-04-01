@@ -160,7 +160,7 @@ export function FocusMode() {
               key={preset.label}
               onClick={() => actions.applyPreset(i)}
               className={[
-                "px-4 py-2 rounded-pill text-sm font-medium transition-all duration-150 cursor-pointer",
+                "px-4 py-2 rounded-pill text-sm font-medium transition-all duration-150 cursor-pointer min-h-[44px]",
                 state.activePresetIndex === i
                   ? "bg-primary text-surface shadow-[var(--shadow-raised)]"
                   : "bg-surface text-muted hover:text-text shadow-[var(--shadow-raised)] hover:-translate-y-0.5",
@@ -175,7 +175,7 @@ export function FocusMode() {
           <button
             onClick={() => setShowSettings(!showSettings)}
             className={[
-              "px-4 py-2 rounded-pill text-sm font-medium transition-all duration-150 cursor-pointer",
+              "px-4 py-2 rounded-pill text-sm font-medium transition-all duration-150 cursor-pointer min-h-[44px]",
               showSettings
                 ? "bg-primary/10 text-primary"
                 : "bg-surface text-muted hover:text-text shadow-[var(--shadow-raised)] hover:-translate-y-0.5",

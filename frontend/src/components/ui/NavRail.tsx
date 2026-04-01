@@ -45,7 +45,7 @@ export function NavRail({ activeMode, onModeChange, collapsed = false }: NavRail
             activeMode === mode.id
               ? "bg-primary text-surface shadow-[var(--shadow-pressed)]"
               : "text-text hover:bg-surface hover:shadow-[var(--shadow-raised)]",
-            collapsed ? "justify-center px-2" : "",
+            collapsed ? "justify-center px-0 w-11 h-11 min-w-[44px]" : "",
           ].join(" ")}
         >
           <span className="text-lg" aria-hidden="true">{mode.icon}</span>
@@ -72,7 +72,7 @@ export function NavRail({ activeMode, onModeChange, collapsed = false }: NavRail
           "text-muted hover:text-text hover:bg-surface",
           "transition-all duration-[var(--transition-hover)]",
           "min-h-[44px] cursor-pointer",
-          collapsed ? "justify-center px-2" : "",
+          collapsed ? "justify-center px-0 w-11 h-11 min-w-[44px]" : "",
         ].join(" ")}
       >
         <span className="text-lg" aria-hidden="true">⚙</span>

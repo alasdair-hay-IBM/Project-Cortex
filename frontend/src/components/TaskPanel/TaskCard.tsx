@@ -63,7 +63,7 @@ export function TaskCard({
       <button
         onClick={handleCheck}
         className={[
-          "w-8 h-8 rounded-mini flex-shrink-0 border-2 border-muted",
+          "w-11 h-11 rounded-[18px] flex-shrink-0 border-2 border-muted p-1.5",
           "transition-all duration-[var(--transition-press)] cursor-pointer",
           completed || isCompleting
             ? "bg-accent border-accent"
@@ -121,7 +121,7 @@ export function TaskCard({
           onClick={() => onFocus?.(id)}
           className={[
             "opacity-0 group-hover:opacity-100",
-            "px-3 py-1.5 rounded-pill text-xs font-medium",
+            "px-4 py-2 rounded-pill text-xs font-medium min-h-[44px]",
             "bg-primary text-surface",
             "shadow-[var(--shadow-raised)] active:shadow-[var(--shadow-pressed)]",
             "transition-all duration-[var(--transition-press)] cursor-pointer",
