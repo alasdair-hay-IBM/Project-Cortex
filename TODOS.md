@@ -29,6 +29,19 @@ Tracked from `/plan-design-review` on 2026-03-31.
 - **Why:** WCAG 2.5.5 target size requirement. Desktop checkboxes are 32px which is too small for touch.
 - **Phase:** After responsive implementation
 - **Depends on:** All UI components built
+- **Status:** Fixed by `/design-review` on `main` on 2026-04-01 (`63f0c06`)
+
+### 5. Brain Dump needs a stronger page anchor + QuoteCard treatment
+- **What:** Add a clearer Brain Dump heading/composition anchor and replace the loose italic quote with the designed QuoteCard treatment from DESIGN.md.
+- **Why:** The page currently renders as a giant input floating in space. It works, but it does not feel intentional or premium.
+- **Phase:** Next design polish pass
+- **Depends on:** Existing Brain Dump layout
+
+### 6. Mobile nav should become a compact app tab bar, not raw symbols
+- **What:** Replace the phone-width icon-only rail with a more explicit compact navigation pattern, ideally labels or a bottom/tab treatment.
+- **Why:** The touch targets are fixed, but the current icon-only mobile nav is still cryptic and reads like scaffolding instead of product.
+- **Phase:** Responsive polish
+- **Depends on:** Navigation layout decisions
 
 ---
 
