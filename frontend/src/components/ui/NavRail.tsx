@@ -67,11 +67,15 @@ export function NavRail({ activeMode, onModeChange, collapsed = false }: NavRail
 
       {/* Settings */}
       <button
+        type="button"
+        disabled
+        aria-disabled="true"
+        title="Settings coming soon"
         className={[
           "flex items-center gap-3 rounded-pill px-4 py-3",
-          "text-muted hover:text-text hover:bg-surface",
+          "text-muted/70",
           "transition-all duration-[var(--transition-hover)]",
-          "min-h-[44px] cursor-pointer",
+          "min-h-[44px] cursor-not-allowed disabled:pointer-events-none",
           collapsed ? "justify-center px-0 w-11 h-11 min-w-[44px]" : "",
         ].join(" ")}
       >
