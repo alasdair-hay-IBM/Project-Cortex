@@ -120,7 +120,7 @@ export function TaskCard({
         <button
           onClick={() => onFocus?.(id)}
           className={[
-            "opacity-0 group-hover:opacity-100",
+            "opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100",
             "px-4 py-2 rounded-pill text-xs font-medium min-h-[44px]",
             "bg-primary text-surface",
             "shadow-[var(--shadow-raised)] active:shadow-[var(--shadow-pressed)]",
