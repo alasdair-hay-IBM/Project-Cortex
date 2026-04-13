@@ -45,6 +45,14 @@ Tracked from `/plan-design-review` on 2026-03-31.
 
 ---
 
+### 7. Brain Dump → Convert to Task does not persist after tab reload
+- **What:** Adding a Brain Dump item and converting it to a task via the inline "Add to Tasks" form appears to work in-session, but the resulting task is missing after a tab close/reopen. Example: "Finish working on Project Cortex" added via Brain Dump converted to task on 2026-04-13, gone on reload.
+- **Why:** Likely one of: (a) `convertBrainDumpToTask` early-returning on a still-optimistic `temp-` id, (b) backend cwd mismatch producing two separate `cortex.db` files, or (c) the Dashboard hydration missing the new task. Needs investigation — the conversion route does write to the DB in isolation.
+- **Phase:** Phase 0 backend wiring follow-up
+- **Depends on:** Nothing
+
+---
+
 ## Product Ideas (from design review feedback)
 
 ### AI-reactive "thoughts" in Brain Dump

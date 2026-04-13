@@ -17,8 +17,8 @@ function formatTime(seconds: number): string {
 }
 
 export function FocusMode() {
-  const [state, actions] = usePomodoro();
   const { tasks, focusedTaskId, setFocusedTaskId, completeTask } = useTasks();
+  const [state, actions] = usePomodoro(focusedTaskId);
   const isBreak = state.phase !== "work";
   const completedWorkSession = state.phase === "work";
 
