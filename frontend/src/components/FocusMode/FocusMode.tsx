@@ -76,8 +76,8 @@ export function FocusMode() {
   // Show task selector if no task is focused and timer is idle
   if (!focusedTask && state.status === "idle") {
     return (
-      <div className="flex flex-col items-center justify-center h-full gap-8 p-8">
-        <h1 className="font-[family-name:var(--font-heading)] text-4xl text-text text-center">
+      <div className="flex min-h-full flex-col items-center justify-start gap-6 overflow-y-auto p-4 sm:justify-center sm:gap-8 sm:p-8">
+        <h1 className="max-w-[12ch] text-center font-[family-name:var(--font-heading)] text-3xl leading-tight text-text sm:text-4xl">
           What do you want to focus on?
         </h1>
         {activeTasks.length > 0 ? (
@@ -120,17 +120,21 @@ export function FocusMode() {
   }
 
   return (
-    <div className="flex flex-col items-center justify-center h-full gap-8 p-8">
+    <div className="flex min-h-full flex-col items-center justify-start gap-5 overflow-y-auto p-4 sm:justify-center sm:gap-8 sm:p-8">
       {/* Task title */}
-      <h1 className="font-[family-name:var(--font-heading)] text-4xl text-text text-center">
+      <h1 className="max-w-[12ch] break-words text-center font-[family-name:var(--font-heading)] text-3xl leading-[0.95] text-text sm:max-w-[14ch] sm:text-4xl">
         {focusedTask?.title ?? "Select a task to focus on"}
       </h1>
 
       {/* Timer ring */}
-      <TimerRing progress={state.progress} phase={state.phase}>
+      <TimerRing
+        progress={state.progress}
+        phase={state.phase}
+        className="max-w-[15rem] sm:max-w-[18rem] md:max-w-[22rem] lg:max-w-[25rem]"
+      >
         <span
           className="font-[family-name:var(--font-mono)] text-text leading-none"
-          style={{ fontSize: "min(120px, 20vw)" }}
+          style={{ fontSize: "clamp(3.5rem, 18vw, 7.5rem)" }}
           role="timer"
           aria-label={`${formatTime(state.secondsRemaining)} remaining`}
         >
@@ -139,7 +143,7 @@ export function FocusMode() {
       </TimerRing>
 
       {/* Phase label */}
-      <p className={["text-lg", isBreak ? "text-accent" : "text-muted"].join(" ")}>
+      <p className={["text-base sm:text-lg", isBreak ? "text-accent" : "text-muted"].join(" ")}>
         {PHASE_LABELS[state.phase]}
       </p>
 
@@ -154,20 +158,20 @@ export function FocusMode() {
 
       {/* Preset pills -- only when idle */}
       {state.status === "idle" && (
-        <div className="flex flex-wrap justify-center gap-2">
+        <div className="flex w-full max-w-[20rem] flex-wrap justify-center gap-2 sm:max-w-2xl">
           {PRESETS.map((preset, i) => (
             <button
               key={preset.label}
               onClick={() => actions.applyPreset(i)}
               className={[
-                "px-4 py-2 rounded-pill text-sm font-medium transition-all duration-150 cursor-pointer min-h-[44px]",
+                "px-3 py-2 rounded-pill text-xs font-medium transition-all duration-150 cursor-pointer min-h-[44px] sm:px-4 sm:text-sm",
                 state.activePresetIndex === i
                   ? "bg-primary text-surface shadow-[var(--shadow-raised)]"
                   : "bg-surface text-muted hover:text-text shadow-[var(--shadow-raised)] hover:-translate-y-0.5",
               ].join(" ")}
             >
               {preset.label}
-              <span className="ml-1.5 opacity-60">
+              <span className="ml-1 opacity-60 sm:ml-1.5">
                 {preset.workMinutes}+{preset.breakMinutes}
               </span>
             </button>
@@ -175,7 +179,7 @@ export function FocusMode() {
           <button
             onClick={() => setShowSettings(!showSettings)}
             className={[
-              "px-4 py-2 rounded-pill text-sm font-medium transition-all duration-150 cursor-pointer min-h-[44px]",
+              "px-3 py-2 rounded-pill text-xs font-medium transition-all duration-150 cursor-pointer min-h-[44px] sm:px-4 sm:text-sm",
               showSettings
                 ? "bg-primary/10 text-primary"
                 : "bg-surface text-muted hover:text-text shadow-[var(--shadow-raised)] hover:-translate-y-0.5",
@@ -188,7 +192,7 @@ export function FocusMode() {
 
       {/* Custom duration settings */}
       {showSettings && state.status === "idle" && (
-        <div className="w-full max-w-sm space-y-4 p-5 rounded-card bg-surface shadow-[var(--shadow-raised)]">
+        <div className="w-full max-w-sm space-y-4 rounded-card bg-surface p-4 shadow-[var(--shadow-raised)] sm:p-5">
           {/* Work duration */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
@@ -216,13 +220,13 @@ export function FocusMode() {
               )}
             </div>
             {/* Quick minute buttons */}
-            <div className="flex gap-1.5 pt-1">
+            <div className="grid grid-cols-3 gap-1.5 pt-1">
               {[15, 25, 30, 45, 50, 60].map((m) => (
                 <button
                   key={m}
                   onClick={() => handleWorkMinutesChange(String(m))}
                   className={[
-                    "flex-1 py-1 rounded-mini text-xs transition-all cursor-pointer",
+                    "py-1 rounded-mini text-xs transition-all cursor-pointer",
                     state.workMinutes === m
                       ? "bg-primary text-surface"
                       : "bg-muted/15 text-muted hover:text-text",
@@ -248,13 +252,13 @@ export function FocusMode() {
               onChange={(e) => handleBreakMinutesChange(e.target.value)}
               className="w-full h-2 rounded-full appearance-none cursor-pointer bg-muted/30 accent-accent"
             />
-            <div className="flex gap-1.5 pt-1">
+            <div className="grid grid-cols-4 gap-1.5 pt-1">
               {[3, 5, 10, 15].map((m) => (
                 <button
                   key={m}
                   onClick={() => handleBreakMinutesChange(String(m))}
                   className={[
-                    "flex-1 py-1 rounded-mini text-xs transition-all cursor-pointer",
+                    "py-1 rounded-mini text-xs transition-all cursor-pointer",
                     state.breakMinutes === m
                       ? "bg-accent text-surface"
                       : "bg-muted/15 text-muted hover:text-text",
@@ -280,13 +284,13 @@ export function FocusMode() {
               onChange={(e) => handleLongBreakMinutesChange(e.target.value)}
               className="w-full h-2 rounded-full appearance-none cursor-pointer bg-muted/30 accent-accent"
             />
-            <div className="flex gap-1.5 pt-1">
+            <div className="grid grid-cols-4 gap-1.5 pt-1">
               {[10, 15, 20, 30].map((m) => (
                 <button
                   key={m}
                   onClick={() => handleLongBreakMinutesChange(String(m))}
                   className={[
-                    "flex-1 py-1 rounded-mini text-xs transition-all cursor-pointer",
+                    "py-1 rounded-mini text-xs transition-all cursor-pointer",
                     state.longBreakMinutes === m
                       ? "bg-accent text-surface"
                       : "bg-muted/15 text-muted hover:text-text",
@@ -305,44 +309,48 @@ export function FocusMode() {
       )}
 
       {/* Controls */}
-      <div className="flex gap-3">
+      <div className="flex w-full max-w-sm flex-col gap-2 sm:w-auto sm:max-w-none sm:flex-row sm:gap-3">
         {state.status === "idle" && (
-          <PillButton variant="primary" onClick={actions.start}>
+          <PillButton className="w-full sm:w-auto" variant="primary" onClick={actions.start}>
             Start
           </PillButton>
         )}
         {state.status === "running" && (
-          <PillButton variant="primary" onClick={actions.pause}>
+          <PillButton className="w-full sm:w-auto" variant="primary" onClick={actions.pause}>
             Pause
           </PillButton>
         )}
         {state.status === "paused" && (
-          <PillButton variant="primary" onClick={actions.resume}>
+          <PillButton className="w-full sm:w-auto" variant="primary" onClick={actions.resume}>
             Resume
           </PillButton>
         )}
         {state.status === "completed" && (
           <>
-            <PillButton variant="primary" onClick={handleDone}>
+            <PillButton className="w-full sm:w-auto" variant="primary" onClick={handleDone}>
               {completedWorkSession ? "Done" : "Continue"}
             </PillButton>
-            <PillButton variant="secondary" onClick={() => actions.markFinished(false)}>
+            <PillButton
+              className="w-full sm:w-auto"
+              variant="secondary"
+              onClick={() => actions.markFinished(false)}
+            >
               {completedWorkSession ? "Not yet" : "Skip Break"}
             </PillButton>
           </>
         )}
         {(state.status === "running" || state.status === "paused") && (
           <>
-            <PillButton variant="secondary" onClick={actions.skip}>
+            <PillButton className="w-full sm:w-auto" variant="secondary" onClick={actions.skip}>
               Skip
             </PillButton>
-            <PillButton variant="ghost" onClick={actions.stop}>
+            <PillButton className="w-full sm:w-auto" variant="ghost" onClick={actions.stop}>
               End Session
             </PillButton>
           </>
         )}
         {state.status === "idle" && focusedTask && (
-          <PillButton variant="ghost" onClick={handleChangeTask}>
+          <PillButton className="w-full sm:w-auto" variant="ghost" onClick={handleChangeTask}>
             Change Task
           </PillButton>
         )}

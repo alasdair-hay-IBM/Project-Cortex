@@ -32,13 +32,13 @@ export function WeeklyBlock() {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="border-b border-muted/20 px-6 py-5">
+      <div className="border-b border-muted/20 px-4 py-4 sm:px-6 sm:py-5">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1.5">
             <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-primary-text">
               Weekly Block
             </p>
-            <h1 className="text-3xl leading-tight text-text">
+            <h1 className="text-2xl leading-tight text-text sm:text-3xl">
               Make room for real work.
             </h1>
             <p className="text-sm text-muted">
@@ -51,42 +51,49 @@ export function WeeklyBlock() {
         </div>
       </div>
 
-      <div className="flex h-full min-h-0">
+      <div className="flex h-full min-h-0 flex-col lg:flex-row">
         {/* 7-day grid */}
-        <div className="flex-1 grid grid-cols-7 gap-px bg-muted/20 overflow-auto">
-          {dates.map((date, i) => (
-            <div
-              key={i}
-              className={[
-                "flex flex-col bg-background min-h-full",
-                i === todayIndex ? "bg-primary/[0.03]" : "",
-              ].join(" ")}
-            >
-              {/* Day header */}
-              <div className="p-3 border-b border-muted/20">
-                <div className="font-[family-name:var(--font-heading)] text-sm">
-                  {DAYS[i]}
-                </div>
-                <div className="text-xs text-muted">
-                  {date.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
-                </div>
-                {/* Capacity bar */}
-                <div className="mt-2 h-1.5 bg-muted/30 rounded-pill overflow-hidden">
-                  <div className="h-full bg-primary/40 rounded-pill" style={{ width: "0%" }} />
-                </div>
-                <div className="text-[10px] text-muted mt-0.5">0/8 hrs</div>
-              </div>
+        <div className="order-1 flex-1 min-h-0 min-w-0 border-b border-muted/20 lg:border-b-0">
+          <div className="px-4 pt-3 text-xs text-muted sm:px-6 lg:hidden">
+            Swipe sideways to scan the week.
+          </div>
+          <div className="h-full overflow-x-auto overflow-y-hidden">
+            <div className="grid h-full w-max min-w-full grid-flow-col auto-cols-[minmax(7.5rem,1fr)] gap-px bg-muted/20 md:w-full md:grid-flow-row md:grid-cols-7 md:auto-cols-auto">
+              {dates.map((date, i) => (
+                <div
+                  key={i}
+                  className={[
+                    "flex min-h-full min-w-0 snap-start flex-col bg-background",
+                    i === todayIndex ? "bg-primary/[0.03]" : "",
+                  ].join(" ")}
+                >
+                  {/* Day header */}
+                  <div className="border-b border-muted/20 p-3">
+                    <div className="font-[family-name:var(--font-heading)] text-sm">
+                      {DAYS[i]}
+                    </div>
+                    <div className="text-xs text-muted">
+                      {date.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
+                    </div>
+                    {/* Capacity bar */}
+                    <div className="mt-2 h-1.5 overflow-hidden rounded-pill bg-muted/30">
+                      <div className="h-full rounded-pill bg-primary/40" style={{ width: "0%" }} />
+                    </div>
+                    <div className="mt-0.5 text-[10px] text-muted">0/8 hrs</div>
+                  </div>
 
-              {/* Drop zone */}
-              <div className="flex-1 p-2 min-h-[200px]">
-                {/* Time blocks will go here */}
-              </div>
+                  {/* Drop zone */}
+                  <div className="flex-1 p-2 min-h-[160px] sm:min-h-[200px]">
+                    {/* Time blocks will go here */}
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
 
         {/* Unassigned tasks sidebar */}
-        <div className="w-[280px] border-l border-muted/30 p-4 overflow-auto bg-surface/30">
+        <div className="order-2 overflow-auto border-t border-muted/30 bg-surface/30 p-4 lg:w-[280px] lg:flex-shrink-0 lg:border-l lg:border-t-0">
           <h2 className="font-[family-name:var(--font-heading)] text-lg text-text mb-1">
             Unassigned
           </h2>

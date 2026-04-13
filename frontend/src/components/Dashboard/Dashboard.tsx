@@ -39,7 +39,7 @@ export function Dashboard({ onNavigate, onFocusTask }: DashboardProps) {
   return (
     <div className="flex h-full">
       {/* Task Stack -- 600px center column */}
-      <div className="flex-1 max-w-[600px] p-6 space-y-4 overflow-auto">
+      <div className="flex-1 max-w-[600px] space-y-4 overflow-auto p-4 sm:p-6">
         {/* Executive Summary */}
         <div className="flex items-center justify-between text-sm text-muted">
           <span className="font-[family-name:var(--font-heading)] text-lg text-text">
@@ -82,8 +82,8 @@ export function Dashboard({ onNavigate, onFocusTask }: DashboardProps) {
                 onKeyDown={(e) => e.key === "Enter" && handleAddTask()}
                 autoFocus
               />
-              <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="text-sm text-muted">Priority:</span>
                   {([1, 2, 3, 4] as Priority[]).map((p) => (
                     <button
@@ -100,7 +100,7 @@ export function Dashboard({ onNavigate, onFocusTask }: DashboardProps) {
                     </button>
                   ))}
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="text-sm text-muted">Pomodoros:</span>
                   {[1, 2, 3, 4, 5].map((n) => (
                     <button
@@ -118,9 +118,15 @@ export function Dashboard({ onNavigate, onFocusTask }: DashboardProps) {
                   ))}
                 </div>
               </div>
-              <div className="flex gap-2">
-                <PillButton onClick={handleAddTask}>Add Task</PillButton>
-                <PillButton variant="ghost" onClick={() => setShowNewTask(false)}>
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <PillButton className="w-full sm:w-auto" onClick={handleAddTask}>
+                  Add Task
+                </PillButton>
+                <PillButton
+                  className="w-full sm:w-auto"
+                  variant="ghost"
+                  onClick={() => setShowNewTask(false)}
+                >
                   Cancel
                 </PillButton>
               </div>

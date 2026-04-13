@@ -4,6 +4,7 @@ interface TimerRingProps {
   size?: number;
   strokeWidth?: number;
   children?: React.ReactNode;
+  className?: string;
 }
 
 export function TimerRing({
@@ -12,6 +13,7 @@ export function TimerRing({
   size = 400,
   strokeWidth = 16,
   children,
+  className = "",
 }: TimerRingProps) {
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
@@ -21,7 +23,10 @@ export function TimerRing({
   const strokeColor = isBreak ? "var(--color-accent)" : "var(--color-primary)";
 
   return (
-    <div className="relative" style={{ width: size, height: size }}>
+    <div
+      className={["relative w-full", className].join(" ").trim()}
+      style={{ maxWidth: size, aspectRatio: "1 / 1" }}
+    >
       <svg viewBox={`0 0 ${size} ${size}`} className="w-full h-full">
         {/* Background track */}
         <circle

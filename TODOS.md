@@ -57,7 +57,7 @@ Tracked from `/plan-design-review` on 2026-03-31.
 - **Why:** Mobile users cannot meaningfully see or place work into the week. The scheduling surface becomes decorative instead of usable.
 - **Phase:** Responsive polish
 - **Depends on:** Weekly layout decisions
-- **Status:** Found by `/qa` on `main` on 2026-04-13. Deferred.
+- **Status:** Found by `/qa` on `main` on 2026-04-13. Fixed by `/investigate` on `main` on 2026-04-13.
 
 ---
 
