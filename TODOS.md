@@ -50,6 +50,14 @@ Tracked from `/plan-design-review` on 2026-03-31.
 - **Why:** Likely one of: (a) `convertBrainDumpToTask` early-returning on a still-optimistic `temp-` id, (b) backend cwd mismatch producing two separate `cortex.db` files, or (c) the Dashboard hydration missing the new task. Needs investigation — the conversion route does write to the DB in isolation.
 - **Phase:** Phase 0 backend wiring follow-up
 - **Depends on:** Nothing
+- **QA note:** Re-tested by `/qa` on `main` on 2026-04-13 with a fresh Brain Dump item (`QA persistence check 2026-04-13`). The converted task remained present after reload, so this is not currently reproducible.
+
+### 8. Weekly Block collapses on phone-width screens
+- **What:** At a 375px-wide viewport, the Weekly page compresses the day columns into a narrow sliver while the unassigned column consumes the usable space.
+- **Why:** Mobile users cannot meaningfully see or place work into the week. The scheduling surface becomes decorative instead of usable.
+- **Phase:** Responsive polish
+- **Depends on:** Weekly layout decisions
+- **Status:** Found by `/qa` on `main` on 2026-04-13. Deferred.
 
 ---
 
