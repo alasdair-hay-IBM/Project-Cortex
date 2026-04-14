@@ -37,7 +37,9 @@ export function NavRail({ activeMode, onModeChange, collapsed = false }: NavRail
         <button
           key={mode.id}
           onClick={() => onModeChange(mode.id)}
+          aria-label={mode.label}
           aria-current={activeMode === mode.id ? "page" : undefined}
+          title={collapsed ? mode.label : undefined}
           className={[
             "flex items-center gap-3 rounded-pill px-4 py-3 text-left",
             "transition-all duration-[var(--transition-press)]",
@@ -69,6 +71,7 @@ export function NavRail({ activeMode, onModeChange, collapsed = false }: NavRail
       <button
         type="button"
         disabled
+        aria-label="Settings coming soon"
         aria-disabled="true"
         title="Settings coming soon"
         className={[
