@@ -18,4 +18,15 @@ describe("NavRail accessibility", () => {
     expect(markup).toContain('aria-label="Weekly"');
     expect(markup).toContain('aria-label="Settings coming soon"');
   });
+
+  test("mobile tab bar keeps visible route labels", () => {
+    const markup = renderToStaticMarkup(
+      <NavRail activeMode="dashboard" onModeChange={() => undefined} layout="tabbar" />
+    );
+
+    expect(markup).toContain(">Dashboard<");
+    expect(markup).toContain(">Focus<");
+    expect(markup).toContain(">Brain Dump<");
+    expect(markup).toContain(">Weekly<");
+  });
 });

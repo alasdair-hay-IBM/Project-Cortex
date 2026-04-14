@@ -42,6 +42,7 @@ Tracked from `/plan-design-review` on 2026-03-31.
 - **Why:** The touch targets are fixed, but the current icon-only mobile nav is still cryptic and reads like scaffolding instead of product.
 - **Phase:** Responsive polish
 - **Depends on:** Navigation layout decisions
+- **Status:** Fixed on `fix-prelanding-bugfixes` on 2026-04-14. Mobile now uses a labeled bottom tab bar instead of the icon-only rail.
 
 ---
 
