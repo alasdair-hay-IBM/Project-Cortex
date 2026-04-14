@@ -21,6 +21,16 @@ export const PRESETS: PomodoroPreset[] = [
 const MAX_WORK_MINUTES = 60;
 const LONG_BREAK_INTERVAL = 4;
 
+type RemoteSessionRecord = { id: string };
+type RemoteSessionStarter = (
+  phase: TimerPhase,
+  taskId: string | null
+) => Promise<RemoteSessionRecord>;
+type RemoteSessionEnder = (
+  sessionId: string,
+  outcome: PomodoroOutcome
+) => Promise<unknown>;
+
 interface PomodoroState {
   phase: TimerPhase;
   status: TimerStatus;
@@ -48,6 +58,81 @@ interface PomodoroActions {
   applyPreset: (index: number) => void;
 }
 
+function shouldReplacePendingOutcome(
+  current: PomodoroOutcome | null,
+  incoming: PomodoroOutcome
+): boolean {
+  if (current === null) return true;
+  return current === "abandoned" && incoming !== "abandoned";
+}
+
+export function createPomodoroSessionCoordinator(
+  startSession: RemoteSessionStarter,
+  endSession: RemoteSessionEnder,
+  getTaskId: () => string | null,
+  reportError: (message: string, error: unknown) => void
+) {
+  let activeSessionId: string | null = null;
+  let pendingStart: Promise<void> | null = null;
+  let pendingOutcome: PomodoroOutcome | null = null;
+
+  const flushPendingOutcome = async (sessionId: string) => {
+    if (pendingOutcome === null) {
+      activeSessionId = sessionId;
+      return;
+    }
+
+    const outcome = pendingOutcome;
+    pendingOutcome = null;
+    activeSessionId = null;
+
+    try {
+      await endSession(sessionId, outcome);
+    } catch (error) {
+      reportError("Failed to end pomodoro session", error);
+    }
+  };
+
+  return {
+    start(phase: TimerPhase) {
+      pendingStart = startSession(phase, getTaskId())
+        .then((session) => flushPendingOutcome(session.id))
+        .catch((error) => {
+          pendingOutcome = null;
+          reportError("Failed to start pomodoro session", error);
+        })
+        .finally(() => {
+          pendingStart = null;
+        });
+    },
+    end(outcome: PomodoroOutcome) {
+      if (activeSessionId === null && pendingStart === null) {
+        return Promise.resolve();
+      }
+
+      if (shouldReplacePendingOutcome(pendingOutcome, outcome)) {
+        pendingOutcome = outcome;
+      }
+
+      if (activeSessionId !== null) {
+        const sessionId = activeSessionId;
+        const finalOutcome = pendingOutcome ?? outcome;
+        activeSessionId = null;
+        pendingOutcome = null;
+
+        return endSession(sessionId, finalOutcome).catch((error) => {
+          reportError("Failed to end pomodoro session", error);
+        });
+      }
+
+      return pendingStart ?? Promise.resolve();
+    },
+    cleanup() {
+      return this.end("abandoned");
+    },
+  };
+}
+
 export function usePomodoro(taskId: string | null = null): [PomodoroState, PomodoroActions] {
   const [workMinutes, setWorkMinutesState] = useState(25);
   const [breakMinutes, setBreakMinutesState] = useState(5);
@@ -59,11 +144,23 @@ export function usePomodoro(taskId: string | null = null): [PomodoroState, Pomod
   const [secondsRemaining, setSecondsRemaining] = useState(workMinutes * 60);
   const [sessionsCompleted, setSessionsCompleted] = useState(0);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const currentSessionIdRef = useRef<string | null>(null);
   const taskIdRef = useRef<string | null>(taskId);
+  const remoteSessionRef = useRef<ReturnType<typeof createPomodoroSessionCoordinator> | null>(null);
   useEffect(() => {
     taskIdRef.current = taskId;
   }, [taskId]);
+
+  if (remoteSessionRef.current === null) {
+    remoteSessionRef.current = createPomodoroSessionCoordinator(
+      (phase, currentTaskId) => pomodoroApi.start(phase, currentTaskId),
+      (sessionId, outcome) => pomodoroApi.end(sessionId, outcome),
+      () => taskIdRef.current,
+      (message, error) => {
+        console.error(message, error);
+      }
+    );
+  }
+  const remoteSession = remoteSessionRef.current;
 
   const getDuration = useCallback(
     (p: TimerPhase) => {
@@ -89,26 +186,6 @@ export function usePomodoro(taskId: string | null = null): [PomodoroState, Pomod
     }
   }, []);
 
-  const endRemoteSession = useCallback((outcome: PomodoroOutcome) => {
-    const sessionId = currentSessionIdRef.current;
-    if (!sessionId) return;
-    currentSessionIdRef.current = null;
-    pomodoroApi.end(sessionId, outcome).catch((err) => {
-      console.error("Failed to end pomodoro session", err);
-    });
-  }, []);
-
-  const startRemoteSession = useCallback((p: TimerPhase) => {
-    pomodoroApi
-      .start(p, taskIdRef.current)
-      .then((session) => {
-        currentSessionIdRef.current = session.id;
-      })
-      .catch((err) => {
-        console.error("Failed to start pomodoro session", err);
-      });
-  }, []);
-
   const startTimer = useCallback(() => {
     clearTimer();
     intervalRef.current = setInterval(() => {
@@ -124,12 +201,12 @@ export function usePomodoro(taskId: string | null = null): [PomodoroState, Pomod
   }, [clearTimer]);
 
   const start = useCallback(() => {
-    endRemoteSession("abandoned");
+    void remoteSession.end("abandoned");
     setSecondsRemaining(getDuration(phase));
     setStatus("running");
     startTimer();
-    startRemoteSession(phase);
-  }, [phase, getDuration, startTimer, endRemoteSession, startRemoteSession]);
+    remoteSession.start(phase);
+  }, [phase, getDuration, remoteSession, startTimer]);
 
   const pause = useCallback(() => {
     clearTimer();
@@ -158,36 +235,36 @@ export function usePomodoro(taskId: string | null = null): [PomodoroState, Pomod
 
   const skip = useCallback(() => {
     clearTimer();
-    endRemoteSession("abandoned");
+    void remoteSession.end("abandoned");
     advancePhase();
-  }, [clearTimer, endRemoteSession, advancePhase]);
+  }, [advancePhase, clearTimer, remoteSession]);
 
   const stop = useCallback(() => {
     clearTimer();
-    endRemoteSession("abandoned");
+    void remoteSession.end("abandoned");
     setPhase("work");
     setStatus("idle");
     setSecondsRemaining(getDuration("work"));
     setSessionsCompleted(0);
-  }, [clearTimer, endRemoteSession, getDuration]);
+  }, [clearTimer, getDuration, remoteSession]);
 
   // Full reset: stop timer and reset to work phase with current duration settings.
   // Use this when changing tasks to avoid getting stuck in a break phase.
   const reset = useCallback(() => {
     clearTimer();
-    endRemoteSession("abandoned");
+    void remoteSession.end("abandoned");
     setPhase("work");
     setStatus("idle");
     setSecondsRemaining(workMinutes * 60);
     setSessionsCompleted(0);
-  }, [clearTimer, endRemoteSession, workMinutes]);
+  }, [clearTimer, remoteSession, workMinutes]);
 
   const markFinished = useCallback(
     (completed: boolean) => {
-      endRemoteSession(completed ? "completed" : "partial");
+      void remoteSession.end(completed ? "completed" : "partial");
       advancePhase();
     },
-    [endRemoteSession, advancePhase]
+    [advancePhase, remoteSession]
   );
 
   // Returns true if accepted, false if clamped/rejected (for shake animation)
@@ -246,7 +323,13 @@ export function usePomodoro(taskId: string | null = null): [PomodoroState, Pomod
     [status]
   );
 
-  useEffect(() => clearTimer, [clearTimer]);
+  useEffect(
+    () => () => {
+      clearTimer();
+      void remoteSession.cleanup();
+    },
+    [clearTimer, remoteSession]
+  );
 
   return [
     {

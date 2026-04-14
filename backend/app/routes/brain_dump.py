@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from ..database import get_db
@@ -40,8 +40,6 @@ def convert_to_task(
     item = db.get(BrainDumpItem, item_id)
     if item is None:
         raise HTTPException(status_code=404, detail="Item not found")
-    if item.converted_to_task_id is not None:
-        raise HTTPException(status_code=409, detail="Item already converted")
 
     task = Task(
         title=item.text,
@@ -51,7 +49,19 @@ def convert_to_task(
     )
     db.add(task)
     db.flush()
-    item.converted_to_task_id = task.id
+
+    claimed = db.execute(
+        update(BrainDumpItem)
+        .where(BrainDumpItem.id == item_id, BrainDumpItem.converted_to_task_id.is_(None))
+        .values(converted_to_task_id=task.id)
+    )
+    if claimed.rowcount != 1:
+        db.rollback()
+        existing_item = db.get(BrainDumpItem, item_id)
+        if existing_item is None:
+            raise HTTPException(status_code=404, detail="Item not found")
+        raise HTTPException(status_code=409, detail="Item already converted")
+
     db.commit()
     db.refresh(task)
     return task
