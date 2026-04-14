@@ -9,6 +9,9 @@ __pycache__/
 # Distribution / packaging
 .Python
 build/
+node_modules/
+.vite/
+*.tsbuildinfo
 develop-eggs/
 dist/
 downloads/
@@ -205,3 +208,4 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+.gstack/

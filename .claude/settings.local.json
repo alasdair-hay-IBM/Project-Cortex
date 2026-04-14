@@ -50,7 +50,24 @@
       "Bash(__NEW_LINE_f31d4b14e135236f__ $D variants --brief \"Desktop app ''Cortex'' -- BRAIN DUMP screen. LIGHT MODE. Frictionless thought capture for ADHD.:*)",
       "Bash(mkdir -p \"$BASE/organic-v2-weekly-20260330\")",
       "Bash(__NEW_LINE_e62d4d72eeff1582__ $D variants --brief \"Desktop app ''Cortex'' -- WEEKLY BLOCK screen. LIGHT MODE. Visual time-blocking calendar.:*)",
-      "Bash(__NEW_LINE_45a816f54f567123__ $D generate --brief \"Desktop app ''Cortex'' -- WEEKLY BLOCK screen. LIGHT MODE. Visual time-blocking calendar. Background #F4F2EE, surface #FCFBF9, text #3D3B38, primary terracotta #C27A68, muted #D5D1C9, accent sage #8B9D83. Headings: Fraunces 600. Body: DM Sans 400 16px. Corners 24px, neumorphic shadows. Left sidebar 240px with nav. Main: 7 day columns \\(Mon-Sun\\), Fraunces 20px headers. Time blocks 24px radius, eggshell white with raised shadows. Right sidebar: unassigned tasks mini cards. Capacity bars in headers. Fantastical meets Linear. 1400x900.\" --output \"$BASE/organic-v2-weekly-20260330/variant-A.png\")"
+      "Bash(__NEW_LINE_45a816f54f567123__ $D generate --brief \"Desktop app ''Cortex'' -- WEEKLY BLOCK screen. LIGHT MODE. Visual time-blocking calendar. Background #F4F2EE, surface #FCFBF9, text #3D3B38, primary terracotta #C27A68, muted #D5D1C9, accent sage #8B9D83. Headings: Fraunces 600. Body: DM Sans 400 16px. Corners 24px, neumorphic shadows. Left sidebar 240px with nav. Main: 7 day columns \\(Mon-Sun\\), Fraunces 20px headers. Time blocks 24px radius, eggshell white with raised shadows. Right sidebar: unassigned tasks mini cards. Capacity bars in headers. Fantastical meets Linear. 1400x900.\" --output \"$BASE/organic-v2-weekly-20260330/variant-A.png\")",
+      "Bash(pip --version)",
+      "Bash(python -m venv .venv)",
+      "Bash(.venv/Scripts/python -m pip install --quiet -r requirements.txt)",
+      "Bash(cp .env.example .env)",
+      "Bash(.venv/Scripts/python -m alembic revision --autogenerate -m \"initial schema\")",
+      "Bash(.venv/Scripts/python -m alembic upgrade head)",
+      "Bash(.venv/Scripts/python -m uvicorn app.main:app --host 127.0.0.1 --port 8765 --log-level warning)",
+      "Bash(curl -s http://127.0.0.1:8765/api/health)",
+      "Bash(curl -s -X POST http://127.0.0.1:8765/api/tasks -H \"Content-Type: application/json\" -d '{\"title\":\"Smoke test task\",\"priority\":2,\"estimated_minutes\":25}')",
+      "Bash(curl -s http://127.0.0.1:8765/api/tasks)",
+      "Bash(curl -s -X POST http://127.0.0.1:8765/api/pomodoro/start -H \"Content-Type: application/json\" -d '{\"type\":\"work\"}')",
+      "Bash(curl -s -X POST http://127.0.0.1:8765/api/brain-dump -H \"Content-Type: application/json\" -d '{\"text\":\"Investigate flaky sync test\"}')",
+      "Bash(curl -s -X DELETE http://127.0.0.1:8765/api/tasks/e147caab-c186-4d03-a539-05e889669c59 -w \"%{http_code}\\\\n\")",
+      "Bash(curl -s -X DELETE http://127.0.0.1:8765/api/brain-dump/db950937-5f79-40bf-bbd4-1a970e169c88 -w \"%{http_code}\\\\n\")",
+      "Bash(npx tsc:*)",
+      "Bash(echo \"EXIT=$?\")",
+      "Bash(kill %1)"
     ]
   }
 }

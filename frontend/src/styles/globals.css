@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Tailwind v4 theme overrides */
+@theme {
+  --color-primary: #C27A68;
+  --color-primary-text: #A8604F;
+  --color-background: #F4F2EE;
+  --color-surface: #FCFBF9;
+  --color-text: #3D3B38;
+  --color-muted: #D5D1C9;
+  --color-accent: #8B9D83;
+
+  --color-priority-p1: rgba(194, 122, 104, 0.25);
+  --color-priority-p2: rgba(194, 122, 104, 0.15);
+  --color-priority-p3: rgba(194, 122, 104, 0.07);
+
+  --font-heading: 'Fraunces', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --radius-mini: 12px;
+}
+
+/* Base styles */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Heading defaults */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* Focus outline -- terracotta */
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Selection */
+::selection {
+  background-color: rgba(194, 122, 104, 0.2);
+  color: var(--color-text);
+}
+
+/* Scrollbar -- subtle */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-muted);
+  border-radius: var(--radius-pill);
+}
+
+/* Shake animation for limit enforcement */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 50%, 90% { transform: translateX(-4px); }
+  30%, 70% { transform: translateX(4px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Range slider styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-muted);
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(61, 59, 56, 0.15);
+}
+input[type="range"].accent-accent::-webkit-slider-thumb {
+  background: var(--color-accent);
+}
